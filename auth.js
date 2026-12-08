@@ -47,7 +47,7 @@ const EMAILJS_TEMPLATE_ID = 'template_qprcgb7';
   }
   function hideAlert() { alertBox.className = 'alert'; }
 
-  // ---------- Auto-fill phone code ----------
+  // ---------- Auto-fill phone code based on Country selection ----------
   document.getElementById('regCountry').addEventListener('change', function () {
     const val = this.value;
     const codeSelect = document.getElementById('regCountryCode');
