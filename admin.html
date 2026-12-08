@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sytel Wallet — Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand"><div class="logo">S</div><div>Sytel Admin <small>Control Panel</small></div></div>
+      <div class="actions"><button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button></div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="card balance-card">
+      <div class="label">Platform Overview</div>
+      <div class="row" style="gap:30px; margin-top:14px; flex-wrap:wrap;">
+        <div><div class="small" style="color:rgba(255,255,255,0.85);">Users</div>
+          <div class="amount" id="statUsers" style="font-size:26px;">0</div></div>
+        <div><div class="small" style="color:rgba(255,255,255,0.85);">Total Balances (USDT)</div>
+          <div class="amount" id="statBalances" style="font-size:26px;">0.00</div></div>
+        <div><div class="small" style="color:rgba(255,255,255,0.85);">Pending Withdrawals</div>
+          <div class="amount" id="statPending" style="font-size:26px;">0</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Users</h2>
+      <p class="subtitle">Add USDT to any user's wallet.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Country</th><th>Phone</th>
+                <th>Balance</th><th>Frozen</th><th>Add Money</th></tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pending Withdrawals</h2>
+      <p class="subtitle">Approve to complete, or Cancel to refund the user.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>User</th><th>Amount</th><th>Network</th><th>Address</th><th>Action</th></tr>
+          </thead>
+          <tbody id="pendingBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>All Withdrawals</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>User</th><th>Amount</th><th>Network</th><th>Status</th><th>Receipt</th></tr>
+          </thead>
+          <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Support Settings</h2>
+      <p class="subtitle">These are shown to users on the withdrawal screen.</p>
+      <form id="settingsForm">
+        <div class="field"><label>Support Email</label>
+          <input type="email" id="setEmail" required /></div>
+        <div class="field"><label>Support Telegram (e.g. @YourHandle)</label>
+          <input type="text" id="setTelegram" required /></div>
+        <div class="field"><label>Minimum Withdrawal (USDT)</label>
+          <input type="number" id="setMin" step="0.01" min="0" required /></div>
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+      </form>
+    </div>
+
+    <p class="footer">© Sytel Wallet Broker — Admin</p>
+  </div>
+
+  <div id="addModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>Add USDT</h2>
+      <p class="subtitle" id="modalUser">User</p>
+      <div class="field">
+        <label>Amount (USDT)</label>
+        <input type="number" id="modalAmount" step="0.01" min="0" placeholder="e.g. 100" />
+      </div>
+      <div class="row" style="justify-content:flex-end; gap:10px;">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-success" id="modalConfirm">Add Money</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="approveModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>Approve Withdrawal</h2>
+      <p class="subtitle" id="approveUser">User</p>
+      <div class="field">
+        <label>Transaction Hash (TXID / Proof of Payment)</label>
+        <input type="text" id="approveTxid" placeholder="Paste blockchain TXID here" />
+        <p class="small muted" style="margin-top: 6px;">Optional. Leave blank if processing manually.</p>
+      </div>
+      <div class="row" style="justify-content:flex-end; gap:10px; margin-top: 20px;">
+        <button class="btn btn-ghost" id="approveCancel">Cancel</button>
+        <button class="btn btn-success" id="approveConfirm">Complete Payout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="slipModal" class="modal-overlay hidden">
+    <div class="modal" id="slipContent"></div>
+  </div>
+
+  <style>
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal-overlay.hidden { display: none; }
+    .modal { background: linear-gradient(180deg, #161f3d, #1c274b); border: 1px solid #26315a; border-radius: 14px; padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  </style>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

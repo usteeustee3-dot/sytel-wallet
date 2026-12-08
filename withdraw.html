@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sytel Wallet — Withdraw</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand"><div class="logo">S</div><div>Sytel Wallet <small>Broker</small></div></div>
+      <div class="actions"><a href="dashboard.html" class="btn btn-ghost btn-sm">← Back</a></div>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <!-- WITHDRAW FORM -->
+    <div class="card" id="formCard">
+      <h1>Withdraw USDT</h1>
+      <p class="subtitle">Available balance: <strong id="availBalance">0.00 USDT</strong></p>
+      
+      <form id="withdrawForm">
+        <div class="field">
+          <label>Amount (USDT)</label>
+          <input type="number" id="wdAmount" step="0.01" min="0" placeholder="e.g. 50" required />
+          <p class="small muted" id="minNote" style="margin-top:6px;"></p>
+        </div>
+        
+        <div class="field">
+          <label>Network</label>
+          <select id="wdNetwork" required>
+            <option value="TRC20">TRC20 (Tron)</option>
+            <option value="ERC20">ERC20 (Ethereum)</option>
+            <option value="BEP20">BEP20 (BSC)</option>
+          </select>
+        </div>
+        
+        <div class="field">
+          <label>Your USDT wallet address</label>
+          <input type="text" id="wdAddress" placeholder="Paste your receiving wallet address" required />
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Request Withdrawal</button>
+      </form>
+    </div>
+
+    <!-- PENDING / SUPPORT SCREEN (Hidden initially) -->
+    <div class="card hidden" id="supportCard">
+      
+      <!-- Pending Icon & Title -->
+      <div style="text-align: center; margin-bottom: 24px;">
+        <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: rgba(245,158,11,0.15); border-radius: 50%; margin-bottom: 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h1 style="margin-bottom: 6px;">Withdrawal Processing</h1>
+        <p class="subtitle" style="margin-bottom: 0;">
+          Request <strong id="reqId" style="color: #e8ecf7;"></strong> has been submitted
+        </p>
+      </div>
+
+      <!-- Receipt / Status Box -->
+      <div style="background: #0f1730; border-radius: 12px; padding: 16px; border: 1px solid #26315a; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 14px;">
+          <span class="muted">Amount:</span>
+          <strong id="wdAmountDisplay" style="color: #e8ecf7;">0.00 USDT</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 14px;">
+          <span class="muted">Network:</span>
+          <span id="wdNetworkDisplay" style="color: #e8ecf7;">TRC20</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <span class="muted">Status:</span>
+          <span class="badge badge-pending">Awaiting Confirmation</span>
+        </div>
+      </div>
+
+      <!-- Support Details -->
+      <div class="support-box" style="margin-top: 0; border-style: solid; background: rgba(79,124,255,0.05); border-color: rgba(79,124,255,0.2);">
+        <h3 style="color: #4f7cff; margin-bottom: 8px;">Next Step: Complete Your Payout</h3>
+        <p class="small muted" style="margin-bottom: 20px; line-height: 1.5;">
+          Your balance has been <strong>frozen</strong> for this request. Please contact our support team to verify and receive your funds.
+        </p>
+
+        <a id="supportTelegram" href="#" target="_blank" class="btn btn-primary btn-block" style="margin-bottom: 12px; text-decoration: none; color: white; padding: 14px;">
+          💬 Contact Support on Telegram
+        </a>
+        
+        <a id="supportEmail" href="#" class="btn btn-ghost btn-block" style="text-decoration: none; padding: 14px;">
+          ✉️ Email: <span id="supportEmailText" style="font-weight: 500; margin-left: 4px;"></span>
+        </a>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <a href="dashboard.html" class="btn btn-ghost btn-block">Back to Dashboard</a>
+      </div>
+
+    </div>
+
+    <p class="footer">© Sytel Wallet Broker — USDT Wallet Platform</p>
+  </div>
+  
+  <script src="js/store.js"></script>
+  <script src="js/withdraw.js"></script>
+</body>
+</html>
